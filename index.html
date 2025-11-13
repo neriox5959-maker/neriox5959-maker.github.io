@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Alba | Las Terrenas</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Coves:wght@400;700&display=swap" rel="stylesheet"> 
+    
+
+<style>
+        /* --- Carga de la Fuente MD Tall --- */
+        /* Asegúrate de que la URL apunte al archivo real de tu fuente MD Tall */
+        @font-face {
+            font-family: 'MDTall';
+            src: url('fonts/MDTall.woff2') format('woff2'),
+                 url('fonts/MDTall.woff') format('woff'),
+                 url('fonts/MDTall.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap; /* Muestra una fuente genérica mientras carga MDTall */
+        }
+
+        /* Estilos Generales y Paleta de Colores */
+        :root {
+            --color-principal: #DAA520; /* Amarillo Oro Oscuro (Goldenrod) */
+            --color-secundario: #000000; /* Negro Predominante */
+            --color-fondo: #FFFFFF; /* Blanco para texto principal */
+            --color-texto: #e0e0e0; /* Gris muy claro para texto secundario */
+            --color-claro: #111111; /* Negro casi puro para secciones de contraste */
+        }
+
+        body {
+            font-family: 'Coves', sans-serif; 
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-secundario);
+            color: var(--color-texto);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        /* --- Animaciones --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HEADER (Bienvenida) --- */
+        header {
+            background-image: url('https://media.discordapp.net/attachments/985769669791203348/1437266836893990974/6E97BA4D-EEED-4D6A-83C2-830EF43DC138.png?ex=69129e8d&is=69114d0d&hm=07b3a7ac779b13e07ae0f983c26ce417d7751773c6b6f3b5d0669c95b69bf767&=&format=webp&quality=lossless');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 150px 20px 100px;
+            text-align: center;
+            position: relative;
+            color: var(--color-fondo);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 80vh;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 1;
+        }
+        header > * { position: relative; z-index: 2; }
+        .logo-container { margin-bottom: 25px; animation: fadeIn 1.5s ease-out; }
+        
+        /* Estilo del logo de texto "EL ALBA" */
+        .logo-alba { 
+            font-family: 'MDTall', sans-serif; /* APLICADO: MD Tall */
+            font-size: 5em; /* Tamaño grande para el logo de texto */
+            font-weight: 700; 
+            color: var(--color-principal); 
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.8);
+            margin-bottom: 20px;
+            letter-spacing: 5px; 
+            transition: transform 0.5s ease-out;
+            animation: fadeIn 1.5s ease-out;
+        }
+        .logo-alba:hover {
+            transform: scale(1.05);
+        }
+        
+        /* ESTILOS DEL TEXTO DEL HEADER */
+        header h1 {
+            font-family: 'MDTall', sans-serif; /* APLICADO: MD Tall */
+            font-size: 3.8em;
+            color: var(--color-principal);
+            animation: fadeIn 1.8s ease-out;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            margin-top: 30px; 
+            margin-bottom: 20px;
+        }
+        header p {
+            color: var(--color-fondo);
+            font-size: 1.2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            background-color: var(--color-secundario);
+            border-bottom: 2px solid var(--color-principal);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 18px 0;
+        }
+        nav a {
+            color: var(--color-fondo);
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: 700; 
+            font-size: 1.05em;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        nav a:hover {
+            color: var(--color-secundario);
+            background-color: var(--color-principal);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(218, 165, 32, 0.4);
+        }
+        nav a[href="#contacto"] {
+            background-color: var(--color-principal);
+            color: var(--color-secundario);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            margin-left: 30px;
+        }
+        nav a[href="#contacto"]:hover {
+            background-color: #C06014; 
+            box-shadow: 0 6px 15px rgba(218, 165, 32, 0.6);
+            transform: translateY(-5px);
+        }
+
+
+        /* --- SECCIONES GENERALES y GALERÍA - Sin cambios --- */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: auto;
+            text-align: center;
+            min-height: 70vh;
+        }
+
+        section h2 {
+            color: var(--color-principal);
+            font-weight: 700; 
+            text-transform: uppercase;
+            font-size: 3em;
+            margin-bottom: 50px;
+        }
+        section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--color-principal);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+        .seccion-clara { background-color: var(--color-claro); color: var(--color-texto); }
+        .seccion-oscura { background-color: var(--color-secundario); color: var(--color-texto); }
+        .destacado { color: var(--color-principal); font-weight: 700; }
+        
+        #inicio .contenido-inicio { max-width: 800px; margin: 0 auto; }
+        #inicio h3 {
+            color: var(--color-fondo); font-size: 2em; font-weight: 700;
+            margin-top: 40px; margin-bottom: 25px; text-shadow: 0 0 5px rgba(218, 165, 32, 0.4);
+        }
+        #inicio p { font-size: 1.15em; margin-bottom: 25px; color: var(--color-texto); }
+        
+        #menu-promocion { background-color: var(--color-secundario); }
+        .menu-grid-wrapper { justify-content: center; margin-top: 60px; }
+        .menu-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px; max-width: 960px; margin: 0 auto;
+        }
+        .menu-item {
+            background-color: var(--color-claro); border-radius: 10px; overflow: hidden;
+            box-shadow: 0 0 20px rgba(218, 165, 32, 0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none; color: inherit;
+        }
+        .menu-item:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(218, 165, 32, 0.3); }
+        .menu-item-imagen {
+            width: 100%; height: 220px; object-fit: cover; display: block;
+            border-bottom: 3px solid var(--color-principal);
+        }
+        .menu-item-contenido { padding: 20px; }
+        .menu-item-contenido h3 {
+            color: var(--color-fondo); font-size: 1.6em; letter-spacing: 1px;
+            margin-top: 0; margin-bottom: 10px; font-weight: 700; 
+        }
+        .menu-item-contenido p { color: var(--color-texto); font-size: 1em; line-height: 1.4; margin-bottom: 15px; }
+        .menu-item .precio {
+            font-weight: 700; color: var(--color-principal); font-size: 1.5em;
+            text-align: right; display: block;
+        }
+
+
+        #menu-completo { background-color: var(--color-claro); }
+        .menu-completo-grid { border: 1px solid var(--color-principal); border-radius: 10px; overflow: hidden; max-width: 900px; margin: 0 auto; }
+        
+        .plato-completo-item {
+            display: flex; justify-content: space-between; align-items: center; background-color: #222222;
+            padding: 20px 30px; border-bottom: 1px solid #333; transition: background-color 0.3s ease;
+        }
+        .plato-completo-item:nth-child(even) { background-color: var(--color-secundario); }
+        .plato-completo-item:hover { background-color: #383838; }
+        .plato-completo-info { text-align: left; flex-grow: 1; margin-right: 20px; }
+        .plato-completo-info h4 { color: var(--color-fondo); font-size: 1.4em; margin: 0 0 5px 0; font-weight: 700; }
+        .plato-completo-info p { color: var(--color-texto); font-size: 0.95em; margin: 0; }
+        .plato-completo-precio { color: var(--color-principal); font-size: 1.35em; font-weight: 700; flex-shrink: 0; }
+
+        #fotos { background-color: var(--color-claro); }
+        #fotos h2 { color: var(--color-principal); }
+        .galeria-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px; margin-top: 40px;
+        }
+        .galeria-item {
+            background-color: var(--color-claro); border: 1px solid rgba(218, 165, 32, 0.2);
+            border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .galeria-item:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+        .galeria-item img { width: 100%; height: 250px; object-fit: cover; display: block; }
+        
+        /* --- COMENTARIOS Y FOOTER - Sin cambios --- */
+        #lista-comentarios-exhibicion {
+            text-align: center; padding: 0; margin-top: 30px; max-width: 900px;
+            margin-left: auto; margin-right: auto;
+        }
+        .testimonio {
+            background-color: #222; box-shadow: 0 2px 10px rgba(255,255,255,0.08);
+            border-left: 5px solid var(--color-principal); margin-bottom: 25px; padding: 25px;
+            border-radius: 8px; text-align: left; transition: opacity 0.5s ease-out; 
+        }
+        .testimonio p { font-style: italic; color: var(--color-fondo); margin-bottom: 15px; }
+        .testimonio footer { font-weight: 600; color: var(--color-texto); font-size: 0.9em; text-align: right; }
+        
+        .formulario-comentarios {
+            background-color: #222; box-shadow: 0 2px 15px rgba(255,255,255,0.08);
+            padding: 40px; border-radius: 10px; max-width: 600px; margin: 50px auto 0;
+        }
+        .formulario-comentarios input[type="text"],
+        .formulario-comentarios textarea {
+            width: calc(100% - 20px); padding: 12px 10px; margin-bottom: 20px;
+            background-color: #333; border: 1px solid #555; color: var(--color-fondo);
+            border-radius: 5px; font-size: 1em;
+        }
+        .formulario-comentarios button {
+            background-color: var(--color-principal); color: var(--color-secundario);
+            padding: 15px 30px; border-radius: 25px; font-weight: 700; font-size: 1.1em;
+            transition: background-color 0.3s ease, transform 0.2s, box-shadow 0.3s;
+            cursor: pointer; border: none;
+        }
+        .formulario-comentarios button:hover {
+            background-color: #C06014; transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(218, 165, 32, 0.6);
+        }
+
+        footer {
+            background-color: var(--color-secundario); border-top: 1px solid var(--color-claro);
+            padding: 50px 20px; text-align: center;
+        }
+        footer h2 { color: var(--color-principal); font-size: 2.2em; font-weight: 700; margin-bottom: 30px; }
+        footer p { font-size: 1em; margin-bottom: 10px; color: var(--color-texto); }
+
+        /* --- MEDIA QUERIES (Ajustes para móviles) --- */
+        @media (max-width: 768px) {
+            .logo-alba { font-size: 3em; letter-spacing: 2px; }
+            header h1 { font-size: 2.5em; }
+            nav a { margin: 0 10px; padding: 6px 10px; }
+            nav a[href="#contacto"] { margin-left: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-alba">EL ALBA</div>
+        </div>
+        
+        <h1>
+            UN SABOR QUE <br>
+            TE HACE SENTIR EN CASA
+        </h1>
+        <p>
+            Descubre nuestra fusión culinaria con el <span class="destacado">cálido toque venezolano</span>. <br>
+            Tu experiencia inolvidable te espera en Las Terrenas.
+        </p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#fotos">Galería</a>
+        <a href="#menu-promocion">Sugerencias</a>
+        <a href="#menu-completo">Menú Completo</a>
+        <a href="#comentarios">Opiniones</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <section id="inicio" class="seccion-clara">
+        <h2>✨ La Esencia de Nuestra Cocina ✨</h2>
+        
+        <div class="contenido-inicio">
+            <h3>
+                Una explosión de sabores para tu paladar
+            </h3>
+
+            <p>
+                Explora una propuesta de comida internacional pensada para todos los gustos, con platos que cruzan fronteras y celebran la diversidad culinaria.
+            </p>
+
+            <p>
+                Entre nuestras especialidades, destacan algunas <span class="destacado">joyas de la cocina venezolana</span>, preparadas con ese toque auténtico que solo se logra cuando se cocina con verdad.
+            </p>
+
+        </div>
+    </section>
+
+    <section id="fotos" class="seccion-clara">
+        <h2>📸 Nuestra Galería</h2>
+        <p>Momentos capturados: la belleza de nuestros platos y el ambiente acogedor de "El Alba".</p>
+        
+        <div class="galeria-grid">
+            
+            <div class="galeria-item">
+                <img src="https://media.discordapp.net/attachments/985769669791203348/1437295045672829078/3650BE4A-5CDF-4AA9-85A1-1D3E50278488.png?ex=6912b8d2&is=69116752&hm=390622fe3459f4b7ae1d643d73c76c5604e57c4ec29fb95dc1da61a6a109a784&=&format=webp&quality=lossless" alt="Foto de un cóctel exótico">
+            </div>
+            <div class="galeria-item">
+                <img src="https://media.discordapp.net/attachments/985769669791203348/1437294846803972178/96D0FA0E-24E5-4C9F-A3E2-CF1F89320E67.png?ex=6912b8a3&is=69116723&hm=7cade157aa08ce8e0a7998a9bea76cdca3e809527c15ace3594b9a2792327432&=&format=webp&quality=lossless" alt="Foto de una mesa con platos servidos">
+            </div>
+            <div class="galeria-item">
+                <img src="https://media.discordapp.net/attachments/985769669791203348/1437295149473468608/1B96BD80-940D-4985-989E-C4E71288304A.png?ex=6912b8eb&is=6911676b&hm=cf1e96f44abc77361de84997e5801eab8b6a824a9834efee06da48e699594ff3&=&format=webp&quality=lossless" alt="Foto de un delicioso postre">
+            </div>
+            <div class="galeria-item">
+                <img src="https://media.discordapp.net/attachments/985769669791203348/1437294963275727090/05788811-941B-479D-A19E-F0DAEF2C309B.png?ex=6912b8be&is=6911673e&hm=e8cb5201e9e61794fcf4c65d6c6ed1ab4c17d8e6b889714048809403dc7742c1&=&format=webp&quality=lossless" alt="Foto del ambiente y decoración">
+            </div>
+            <div class="galeria-item">
+                <img src="https://media.discordapp.net/attachments/985769669791203348/1437294930572742687/1A1A1E02-776C-47B6-B409-E02A7AF53F54.png?ex=6912b8b7&is=69116737&hm=96a9bc9b7d0a3d6f041f170d1f0dc889933fc182d63a7164af0f474a7ade2b48&=&format=webp&quality=lossless" alt="Foto de primer plano de un plato especial">
+            </div>
+            
+        </div>
+    </section>
+    
+    <section id="menu-promocion" class="seccion-oscura">
+        <h2>🍽️ Sugerencias del Chef</h2>
+        <p>Haz clic en cualquier plato para ver nuestro menú completo de 20 especialidades.</p>
+        
+        <div class="menu-grid-wrapper">
+            <div class="menu-grid">
+                
+                <a href="#menu-completo" class="menu-item">
+                    <img src="https://media.discordapp.net/attachments/985769669791203348/1437270524962013325/2.webp?ex=6912a1fc&is=6911507c&hm=9c1e545a0f87053b6f1b51c50f73d70cebb33f2840f2b16f23d62f7d8ac82a11&=&format=webp&width=570&height=856" alt="Plato Promocional 1" class="menu-item-imagen">
+                    <div class="menu-item-contenido">
+                        <h3>Asopado de Mariscos</h3>
+                        <p>Un clásico con camarones y calamares, adaptado con un toque caribeño.</p>
+                        <span class="precio">RD$ 850</span>
+                    </div>
+                </a>
+
+                <a href="#menu-completo" class="menu-item">
+                    <img src="https://media.discordapp.net/attachments/985769669791203348/1437270526056992910/4.webp?ex=6912a1fc&is=6911507c&hm=78004ce78d1becde1e0be37d581522d08d6ef334d58cae42f5a392ae91e5b3ac&=&format=webp" alt="Plato Promocional 2" class="menu-item-imagen">
+                    <div class="menu-item-contenido">
+                        <h3>Lomo Negro Trufado</h3>
+                        <p>Suave lomo de res en reducción de vino tinto y trufa, con puré de yuca.</p>
+                        <span class="precio">RD$ 980</span>
+                    </div>
+                </a>
+
+                <a href="#menu-completo" class="menu-item">
+                    <img src="https://i.imgur.com/your-image-6-url.jpg" alt="Plato Promocional 3" class="menu-item-imagen">
+                    <div class="menu-item-contenido">
+                        <h3>Arepas Gourmet</h3>
+                        <p>Trío de mini arepas, con sabores innovadores, perfectas para compartir.</p>
+                        <span class="precio">RD$ 620</span>
+                    </div>
+                </a>
+                
+            </div>
+        </div>
+    </section>
+
+    <section id="menu-completo" class="seccion-clara">
+        <h2>📜 Menú Completo (20 Platos)</h2>
+        <p style="color: var(--color-texto);">Una carta variada con el sello de nuestro chef.</p>
+        
+        <div class="menu-completo-grid">
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Ceviche El Alba</h4><p>Pescado fresco marinado en cítricos con toque de coco y ají picante.</p></div>
+                <div class="plato-completo-precio">RD$ 780</div>
+            </div>
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Tequeños de Queso</h4><p>Clásico palito de queso frito, servido con salsa guasacaca.</p></div>
+                <div class="plato-completo-precio">RD$ 450</div>
+            </div>
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Tostones con Camarones</h4><p>Plátano verde frito con camarones salteados en salsa de ajillo.</p></div>
+                <div class="plato-completo-precio">RD$ 650</div>
+            </div>
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Empanadas Criollas</h4><p>Variedad de empanadas rellenas de carne, pollo o dominó.</p></div>
+                <div class="plato-completo-precio">RD$ 380</div>
+            </div>
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Sopa de Pescado</h4><p>Caldo concentrado con trozos de pescado y vegetales frescos.</p></div>
+                <div class="plato-completo-precio">RD$ 590</div>
+            </div>
+
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Pabellón Criollo</h4><p>Arroz, caraotas, carne mechada y tajadas. Nuestra versión del plato nacional.</p></div>
+                <div class="plato-completo-precio">RD$ 890</div>
+            </div>
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Churrasco de Res</h4><p>Jugoso corte de res a la parrilla, con guarnición a elegir.</p></div>
+                <div class="plato-completo-precio">RD$ 1250</div>
+            </div>
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Pescado Entero Frito</h4><p>Pargo o chillo fresco, crujiente por fuera y jugoso por dentro.</p></div>
+                <div class="plato-completo-precio">RD$ 950</div>
+            </div>
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Risotto de Champiñones</h4><p>Arroz Arborio cremoso con variedad de hongos y parmesano.</p></div>
+                <div class="plato-completo-precio">RD$ 720</div>
+            </div>
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Pollo al Ajillo</h4><p>Pechuga de pollo en salsa de ajo y vino blanco, con papas rústicas.</p></div>
+                <div class="plato-completo-precio">RD$ 680</div>
+            </div>
+
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Pasta Frutti di Mare</h4><p>Pasta fresca con selección de mariscos en salsa de tomate cherry.</p></div>
+                <div class="plato-completo-precio">RD$ 920</div>
+            </div>
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Ensalada de Quinoa y Mango</h4><p>Fresco mix de quinoa, mango, aguacate y aderezo cítrico.</p></div>
+                <div class="plato-completo-precio">RD$ 550</div>
+            </div>
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Hallacas Navideñas</h4><p>Solo en temporada: el tradicional guiso venezolano en hoja de plátano.</p></div>
+                <div class="plato-completo-precio">RD$ 700</div>
+            </div>
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Yaroa de Res</h4><p>Capas de papas fritas, carne de res, queso y salsas.</p></div>
+                <div class="plato-completo-precio">RD$ 750</div>
+            </div>
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Costillas BBQ Caribeñas</h4><p>Costillas de cerdo marinadas en salsa BBQ con toque tropical.</p></div>
+                <div class="plato-completo-precio">RD$ 1100</div>
+            </div>
+
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Mero a la Plancha</h4><p>Filete de mero fresco con vegetales salteados y aceite de hierbas.</p></div>
+                <div class="plato-completo-precio">RD$ 890</div>
+            </div>
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Tarta de Queso con Frutos Rojos</h4><p>Suave tarta de queso horneada con coulis de frutos del bosque.</p></div>
+                <div class="plato-completo-precio">RD$ 480</div>
+            </div>
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Flan de Coco</h4><p>Delicioso flan casero con el auténtico sabor del coco caribeño.</p></div>
+                <div class="plato-completo-precio">RD$ 420</div>
+            </div>
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Marquesa de Chocolate</h4><p>Postre frío de chocolate y galletas, intenso y cremoso.</p></div>
+                <div class="plato-completo-precio">RD$ 500</div>
+            </div>
+            <div class="plato-completo-item">
+                <div class="plato-completo-info"><h4>Café Con Leche</h4><p>Café espresso con leche espumada.</p></div>
+                <div class="plato-completo-precio">RD$ 180</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="comentarios" class="seccion-oscura">
+        <h2>💬 Lo que Dicen Nuestros Clientes</h2>
+        
+        <div id="lista-comentarios-exhibicion">
+            <div class="testimonio">
+                <p>"Una verdadera joya en Las Terrenas. Cada plato es una explosión de sabor y el ambiente te transporta. ¡Volveremos pronto!"</p>
+                <footer>— María G. (Cliente Satisfecha)</footer>
+            </div>
+
+            <div class="testimonio">
+                <p>"El Lomo Negro es una experiencia culinaria única. La atención de los dueños es inmejorable."</p>
+                <footer>— Carlos P. (Visitante Habitual)</footer>
+            </div>
+        </div>
+        
+        <div class="formulario-comentarios">
+            <h3>Comparte tu Experiencia</h3>
+            <form id="formulario-comentarios">
+                <input type="text" id="nombre-comentario" placeholder="Tu Nombre" required>
+                <input type="text" id="email-comentario" placeholder="Tu Correo Electrónico" required>
+                <textarea id="texto-comentario" placeholder="Cuéntanos tu opinión..." rows="5" required></textarea>
+                <button type="submit">Enviar Comentario</button>
+            </form>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <h2>Contáctanos y Visítanos</h2>
+        <p>📍 Dirección: 32000 El Alba, Libertad, Las Terrenas 32000, Dominican Republic</p>
+        <p>📞 Teléfono: <span class="destacado">+1 809 789 9287</span></p>
+        <p>📧 Correo: elalbarrestaurantecontacto@gmail.com</p>
+        <p style="margin-top: 25px;">Síguenos en nuestras redes sociales para no perderte nada.</p>
+        
+        <p style="margin-top: 25px;">© 2025 El Alba. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Funcionalidad de comentarios dinámicos
+        document.getElementById('formulario-comentarios').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const nombre = document.getElementById('nombre-comentario').value;
+            const comentario = document.getElementById('texto-comentario').value;
+
+            // 1. Crear el nuevo elemento de comentario (exhibición)
+            const nuevoComentario = document.createElement('div');
+            nuevoComentario.classList.add('testimonio');
+            nuevoComentario.style.opacity = '0';
+
+            // El comentario se añade como "Nuevo Cliente"
+            nuevoComentario.innerHTML = `
+                <p>"${comentario}"</p>
+                <footer>— ${nombre} (Nuevo Cliente)</footer>
+            `;
+
+            // 2. Obtener el contenedor y añadir el comentario
+            const contenedorComentarios = document.getElementById('lista-comentarios-exhibicion');
+            
+            // Añadir el comentario al inicio de la lista para que se vea primero
+            contenedorComentarios.prepend(nuevoComentario); 
+
+            // 3. Aplicar animación de aparición (fadeIn)
+            setTimeout(() => {
+                nuevoComentario.style.opacity = '1';
+            }, 10); 
+
+            // 4. Limpiar el formulario
+            this.reset();
+            
+            // 5. Desplazarse a la sección de comentarios para que el usuario lo vea
+            document.getElementById('comentarios').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Simulación de "actualización al clic" en la navegación
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                // Pequeño efecto visual para confirmar la acción
+                this.style.backgroundColor = '#C06014';
+                setTimeout(() => {
+                    this.style.backgroundColor = ''; 
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
